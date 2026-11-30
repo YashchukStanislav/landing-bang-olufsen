@@ -1,20 +1,53 @@
-header.header
-  .container.header__inner
-    a.header__logo(href='#top', aria-label='Keepsake home')
-      span.header__logo-mark K
-      span.header__logo-text keepsake
-    input#nav-toggle.header__toggle(type='checkbox', aria-label='Toggle navigation')
-    label.header__burger(for='nav-toggle', aria-label='Open menu')
-      span.header__burger-line
-      span.header__burger-line
-      span.header__burger-line
-    nav.header__nav(aria-label='Primary navigation')
-      ul.header__nav-list
+header.site-header
+  .container.site-header__inner
+    a.logo(href='#top', aria-label='Keepsake Home')
+      span.logo__circle(aria-hidden='true') K
+      span.logo__text eepsake
+
+    //- Перемикач мобільного меню без JS
+    input#menu-toggle.site-header__toggle.visually-hidden(
+      type='checkbox',
+      aria-label='Toggle navigation menu'
+    )
+    label.burger-btn(for='menu-toggle', aria-label='Toggle navigation menu')
+      span.burger-btn__icon(aria-hidden='true')
+
+    //- Навігація для планшетів і десктопу
+    nav.desktop-nav(aria-label='Primary navigation')
+      ul.desktop-nav__list
         each link in navLinks
-          li.header__nav-item
-            a(
-              class=link.active ? 'header__nav-link header__nav-link--active' : 'header__nav-link',
-              href=link.href
-            )= link.label
-      a.header__favorite(href='#contact', aria-label='Get in touch')
-        +icon('heart', 'header__favorite-icon')
+          li
+            a.desktop-nav__link(href=link.href, class={ 'desktop-nav__link--active': link.active })= link.label
+      a.favourites-btn(href='#works', aria-label='Favourites')
+        +icon('heart')
+
+    //- Мобільне меню-дровер
+    #primary-navigation.mobile-drawer
+      nav(aria-label='Mobile navigation')
+        ul.mobile-drawer__list
+          each link in navLinks
+            li
+              a.mobile-drawer__link(href=link.href, class={ 'mobile-drawer__link--active': link.active })
+                span= link.label
+                +icon('chevron-right')
+
+      .mobile-drawer__actions
+        +btn('Contact us', '#contact', 'primary', true)(aria-label='Contact us via form')
+          +icon('mail')
+        +btn('Favourites', '#works', 'secondary', true)(aria-label='View favourite works')
+          +icon('heart', 'mobile-drawer__heart-icon')
+
+      .mobile-drawer__footer
+        p.mobile-drawer__say-hello Say hello
+        p.mobile-drawer__contact
+          a(href='mailto:hello@keepsake.studio') hello@keepsake.studio
+        p.mobile-drawer__contact
+          a(href='tel:+442079460000') +44 20 7946 0000
+        ul.social-list
+          each social in socialLinks
+            li
+              a.social-list__link(
+                href=social.href,
+                class=`social-list__link--${social.key}`,
+                aria-label=social.label
+              )= social.short

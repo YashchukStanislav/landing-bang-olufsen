@@ -1,8 +1,27 @@
-section#works.works
+section#works.section.works
   .container
-    .works__header
-      +section-heading('Our Awesome Works')
-      +button({ text: 'Filter Portfolio', href: '#works', modifier: 'primary' })
-    .works__grid
-      each item, index in works
-        +work-card(item, index)
+    .portfolio
+      each cat in filterCategories
+        input.portfolio__filter-input.visually-hidden(
+          id=`filter-${cat.id}`,
+          class=`portfolio__filter-input--${cat.id}`,
+          type='radio',
+          name='work-filter',
+          checked=cat.checked
+        )
+
+      .portfolio__header
+        +section-title('Our awesome works')
+
+        .portfolio__filter-bar(role='group', aria-label='Filter works by category')
+          each cat in filterCategories
+            label.portfolio__chip(for=`filter-${cat.id}`, class=`portfolio__chip--${cat.id}`, tabindex='0')= cat.label
+
+      input#load-more-toggle.portfolio__more-toggle.visually-hidden(type='checkbox')
+
+      .portfolio__grid
+        each work, i in works
+          +work-card(work, i)
+
+      .portfolio__footer
+        label.btn.btn--secondary(for='load-more-toggle', tabindex='0') Load more works

@@ -1,0 +1,26 @@
+section.section.clients
+  .container
+    +section-title('Clients & kind words')
+    p.section-subtitle Some of the teams that trusted us with their brands.
+
+    ul.clients__grid
+      each client in clients
+        li.clients__logo(class=`clients__logo--${client.modifier}`)= client.name
+
+    .testimonial
+      .testimonial__quote-mark(aria-hidden='true') “
+      blockquote.testimonial__quote= testimonial.quote
+      .testimonial__footer
+        .testimonial__author
+          span.testimonial__avatar(aria-hidden='true')= testimonial.initials
+          div
+            p.testimonial__name= testimonial.author
+            p.testimonial__role= testimonial.role
+        .testimonial__dots(
+          role='img',
+          aria-label=`Testimonial slide 1 of ${testimonial.dotsCount}`
+        )
+          - let dotIndex = 0;
+          while dotIndex < testimonial.dotsCount
+            span.testimonial__dot(class={ 'testimonial__dot--active': dotIndex === 0 })
+            - dotIndex++;

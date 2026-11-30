@@ -1,43 +1,47 @@
-mixin work-card(item, index)
-  article.works__card
+//- Картка роботи портфоліо
+mixin work-card(work, index)
+  -
+    const cardClasses = [
+      'work-card',
+      {
+        'work-card--tablet': work.visibility === 'tablet',
+        'work-card--desktop': work.visibility === 'desktop',
+      },
+    ];
+  article(class=cardClasses, data-category=work.categoryKey, tabindex='0')
     +picture({
-      name: item.image,
-      alt: item.alt,
+      name: work.image,
+      alt: work.alt,
       widths: [400, 800],
-      sizes: '(max-width: 640px) 100vw, (max-width: 960px) 50vw, 370px',
-      className: 'works__image',
-      width: 400,
-      height: 300,
-      eager: index === 0,
+      sizes: '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw',
+      className: 'work-card__img',
+      width: 360,
+      height: 284,
+      eager: index < 3,
     })
-    .works__overlay
-      h3.works__card-title= item.title
-      p.works__card-category= item.category
+    .work-card__overlay
+      span.work-card__plus(aria-hidden='true')
+        +icon('plus')
+      h3.work-card__title= work.title
+      span.work-card__divider(aria-hidden='true')
+      p.work-card__category= work.categoryLabel
 
-mixin service-card(item)
-  article.services__card
-    .services__icon
-      +icon(item.icon, 'services__svg')
-    h3.services__card-title= item.title
-    p.services__card-text= item.description
-
+//- Картка запису журналу
 mixin journal-card(post)
-  article.journal__card
-    .journal__media
-      +picture({
-        name: post.image,
-        alt: post.alt,
-        widths: [150, 300],
-        sizes: '150px',
-        className: 'journal__image',
-        width: 150,
-        height: 150,
-      })
-    .journal__body
-      p.journal__meta
-        time.journal__date= post.date
-        span.journal__sep /
-        span.journal__category= post.category
-      h3.journal__card-title
-        a.journal__link(href='#')= post.title
-      p.journal__excerpt= post.excerpt
+  article.journal-card
+    +picture({
+      name: post.image,
+      alt: post.alt,
+      widths: [150, 300],
+      sizes: '(min-width: 768px) 150px, 96px',
+      className: 'journal-card__thumb',
+      width: 150,
+      height: 150,
+    })
+    .journal-card__content
+      time.journal-card__meta(datetime=post.datetime) #{ post.dateLabel } &nbsp;/&nbsp; #{ post.category }
+      h3.journal-card__title= post.title
+      p.journal-card__excerpt= post.excerpt
+      a.journal-card__link(href='#journal')
+        span Read more
+        +icon('chevron-right')

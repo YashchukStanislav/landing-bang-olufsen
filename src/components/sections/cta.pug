@@ -1,10 +1,5 @@
-section#contact.cta
+section.section.cta
   .container.cta__inner
     h2.cta__title Would you love to work with us?
-    +button({
-      text: 'Contact Us',
-      href: 'mailto:hello@keepsake.agency',
-      modifier: 'primary',
-      iconName: 'mail',
-      extraClass: 'cta__button',
-    })
+    +btn('Contact us', '#contact', 'primary')(aria-label='Contact us')
+      +icon('mail')

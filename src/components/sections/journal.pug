@@ -1,10 +1,8 @@
-section#journal.journal
+section#journal.section.journal
   .container
-    .journal__header
-      +section-heading('From the Journal')
-      p.journal__intro
-        | Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec
-        | ullamcorper nulla non metus auctor fringilla.
+    +section-title('From the journal')
+    p.section-subtitle Notes on process, case studies and things that inspire us.
+
     .journal__grid
       each post in journalPosts
         +journal-card(post)
