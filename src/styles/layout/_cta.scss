@@ -1,25 +1,26 @@
 @use '../utils' as *;
 
 .cta {
-  padding-block: 56px;
-  background-color: $color-bg-light;
-  border-block: 1px solid $color-border;
+  padding-block: rem(52);
+  background-color: var(--color-bg-light);
+  border-block: 1px solid var(--color-border);
 
   &__inner {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: rem(20);
     align-items: center;
     text-align: center;
   }
 
   &__title {
-    font-size: 22px;
+    font-size: rem(22);
     font-weight: 400;
-    color: $color-text-dark;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 
-    @include respond($bp-mobile) {
-      font-size: 18px;
+    @include mq(md) {
+      font-size: rem(26);
     }
   }
 }

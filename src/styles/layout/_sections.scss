@@ -3,21 +3,43 @@
 .container {
   width: 100%;
   max-width: $container-max;
-  padding-inline: $container-padding;
+  padding-inline: rem(20);
   margin-inline: auto;
 }
 
-.section-title {
-  display: inline-flex;
-  gap: 12px;
-  align-items: center;
-  font-size: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.section {
+  padding-block: rem(56);
 
-  &__dash {
-    width: 24px;
-    height: 2px;
-    background-color: $color-accent;
+  @include mq(md) {
+    padding-block: rem(72);
   }
+}
+
+.section-title {
+  position: relative;
+  display: inline-flex;
+  gap: rem(14);
+  align-items: center;
+  font-size: rem(18);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+
+  &::after {
+    display: block;
+    width: rem(32);
+    height: 2px;
+    content: '';
+    background-color: var(--color-accent);
+  }
+
+  &--light {
+    color: var(--color-white);
+  }
+}
+
+.section-subtitle {
+  max-width: rem(640);
+  margin-top: rem(12);
+  font-size: rem(15);
+  color: var(--color-text-muted);
 }

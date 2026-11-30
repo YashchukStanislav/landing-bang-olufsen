@@ -1,72 +1,56 @@
 @use '../utils' as *;
 
 .services {
-  padding-block: 70px;
-  border-bottom: 1px solid $color-border;
-
-  @include respond($bp-mobile) {
-    padding-block: 50px;
-  }
-
-  &__header {
-    margin-bottom: 40px;
-  }
-
-  &__intro {
-    max-width: 720px;
-    margin-top: 14px;
-    color: $color-text;
-  }
-
   &__grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
+    grid-template-columns: 1fr;
+    gap: rem(32);
+    margin-top: rem(40);
 
-    @include respond($bp-tablet) {
+    @include mq(md) {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    @include respond($bp-mobile) {
-      grid-template-columns: 1fr;
+    @include mq(xl) {
+      grid-template-columns: repeat(4, 1fr);
     }
   }
+}
 
-  &__card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
+.service-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 
   &__icon {
     @include flex-center;
 
-    width: 88px;
-    height: 88px;
-    margin-bottom: 20px;
-    color: $color-text-dark;
-    background-color: $color-bg-light;
+    width: rem(84);
+    height: rem(84);
+    margin-bottom: rem(20);
+    background-color: var(--color-bg-light);
+    border: 1px solid var(--color-border);
     border-radius: 50%;
     transition:
-      color $transition-base,
-      background-color $transition-base;
+      border-color $transition-base,
+      transform $transition-base;
   }
 
-  &__card:hover &__icon {
-    color: $color-white;
-    background-color: $color-accent;
+  &:hover &__icon {
+    border-color: var(--color-accent);
+    transform: translateY(-3px);
   }
 
-  &__card-title {
-    margin-bottom: 10px;
-    font-size: 14px;
+  &__title {
+    margin-bottom: rem(10);
+    font-size: rem(16);
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
 
-  &__card-text {
-    font-size: 14px;
-    color: $color-text;
+  &__desc {
+    font-size: rem(14);
+    color: var(--color-text-muted);
   }
 }

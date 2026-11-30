@@ -1,11 +1,17 @@
 @use '../utils' as *;
 
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+}
+
 body {
   font-family: $font-body;
-  font-size: 15px;
+  font-size: rem(15);
   line-height: 1.65;
-  color: $color-text;
-  background-color: $color-bg;
+  color: var(--color-text);
+  background-color: var(--color-bg);
 }
 
 h1,
@@ -13,6 +19,6 @@ h2,
 h3 {
   font-family: $font-heading;
   font-weight: 700;
-  line-height: 1.3;
-  color: $color-text-dark;
+  line-height: 1.25;
+  color: var(--color-text-dark);
 }

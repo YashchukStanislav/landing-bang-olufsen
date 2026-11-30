@@ -1,91 +1,78 @@
 @use '../utils' as *;
 
 .journal {
-  padding-block: 70px;
-
-  @include respond($bp-mobile) {
-    padding-block: 50px;
-  }
-
-  &__header {
-    margin-bottom: 40px;
-  }
-
-  &__intro {
-    max-width: 720px;
-    margin-top: 14px;
-    color: $color-text;
-  }
-
   &__grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 36px 40px;
+    grid-template-columns: 1fr;
+    gap: rem(32);
+    margin-top: rem(40);
 
-    @include respond($bp-tablet) {
-      grid-template-columns: 1fr;
+    @include mq(md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: rem(36) rem(40);
     }
   }
+}
 
-  &__card {
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
+.journal-card {
+  display: flex;
+  gap: rem(18);
+  align-items: flex-start;
 
-    @include respond($bp-mobile) {
-      flex-direction: column;
-    }
-  }
-
-  &__media {
+  &__thumb {
     flex-shrink: 0;
-    width: 150px;
-    overflow: hidden;
-    background-color: $color-bg-light;
-
-    @include respond($bp-mobile) {
-      width: 100%;
-    }
-  }
-
-  &__image {
-    width: 100%;
+    width: rem(96);
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    transition: transform $transition-base;
+    background-color: var(--color-bg-surface);
+
+    @include mq(md) {
+      width: rem(150);
+    }
   }
 
-  &__card:hover &__image {
-    transform: scale(1.05);
+  &__content {
+    flex: 1;
   }
 
   &__meta {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 6px;
-    font-size: 12px;
-    color: $color-text-muted;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    display: block;
+    margin-bottom: rem(6);
+    font-family: $font-heading;
+    font-size: rem(12);
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
   }
 
-  &__card-title {
-    margin-bottom: 10px;
-    font-size: 17px;
+  &__title {
+    margin-bottom: rem(8);
+    font-size: rem(18);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  &__excerpt {
+    margin-bottom: rem(12);
+    font-size: rem(14);
+    color: var(--color-text-muted);
   }
 
   &__link {
     @include focus-ring;
 
+    display: inline-flex;
+    gap: rem(4);
+    align-items: center;
+    font-family: $font-heading;
+    font-size: rem(12);
+    font-weight: 700;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     transition: color $transition-base;
 
     &:hover {
-      color: $color-accent;
+      color: var(--color-text-dark);
     }
-  }
-
-  &__excerpt {
-    font-size: 14px;
-    color: $color-text;
   }
 }

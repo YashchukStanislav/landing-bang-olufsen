@@ -1,43 +1,31 @@
 @use '../utils' as *;
 
-.works {
-  padding-block: 70px;
+.work-card {
+  @include focus-ring;
 
-  @include respond($bp-mobile) {
-    padding-block: 50px;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 360 / 284;
+  background-color: var(--color-bg-surface);
+
+  &--tablet,
+  &--desktop {
+    display: none;
   }
 
-  &__header {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 32px;
-  }
-
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-
-    @include respond($bp-tablet) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @include respond($bp-mobile) {
-      grid-template-columns: 1fr;
+  @include mq(md) {
+    &--tablet {
+      display: block;
     }
   }
 
-  &__card {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    background-color: $color-bg-light;
+  @include mq(xl) {
+    &--desktop {
+      display: block;
+    }
   }
 
-  &__image {
+  &__img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -49,34 +37,150 @@
     inset: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: rem(8);
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    color: $color-white;
+    padding: rem(20);
+    color: var(--color-white);
     text-align: center;
-    background-color: rgb(45 45 48 / 82%);
+    background-color: rgb(47 47 47 / 86%);
     opacity: 0;
     transition: opacity $transition-base;
   }
 
-  &__card-title {
-    font-size: 16px;
-    color: $color-white;
+  &__plus {
+    @include flex-center;
+
+    width: rem(40);
+    height: rem(40);
+    color: var(--color-white);
+    background-color: var(--color-accent);
+  }
+
+  &__title {
+    font-size: rem(18);
+    color: var(--color-white);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
   }
 
-  &__card-category {
-    font-size: 13px;
-    color: $color-accent;
+  &__divider {
+    width: rem(28);
+    height: 2px;
+    background-color: var(--color-teal);
   }
 
-  &__card:hover &__image {
+  &__category {
+    font-size: rem(13);
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &:hover &__img,
+  &:focus-visible &__img {
     transform: scale(1.06);
   }
 
-  &__card:hover &__overlay {
+  &:hover &__overlay,
+  &:focus-visible &__overlay {
     opacity: 1;
+  }
+}
+
+.portfolio {
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: rem(20);
+    margin-bottom: rem(32);
+
+    @include mq(md) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+  }
+
+  &__chip {
+    @include focus-ring;
+
+    padding: rem(7) rem(14);
+    font-family: $font-heading;
+    font-size: rem(12);
+    font-weight: 700;
+    color: var(--color-text-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border: 1px solid var(--color-border);
+    transition:
+      color $transition-base,
+      background-color $transition-base,
+      border-color $transition-base;
+
+    &:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: rem(16);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(xl) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__footer {
+    margin-top: rem(32);
+    text-align: center;
+
+    @include mq(xl) {
+      display: none;
+    }
+  }
+
+  &__more-toggle:checked ~ &__grid .work-card {
+    display: block;
+  }
+
+  &__more-toggle:checked ~ &__footer {
+    display: none;
+  }
+
+  @each $cat in (all, branding, identity, print, web, motion) {
+    &__filter-input--#{$cat}:checked ~ &__header &__chip--#{$cat} {
+      color: var(--color-white);
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+  }
+
+  @each $cat in (branding, identity, print, web, motion) {
+    &__filter-input--#{$cat}:checked ~ &__grid .work-card[data-category='#{$cat}'] {
+      display: block;
+    }
+
+    &__filter-input--#{$cat}:checked ~ &__grid .work-card:not([data-category='#{$cat}']) {
+      display: none;
+    }
+
+    &__filter-input--#{$cat}:checked ~ &__footer {
+      display: none;
+    }
   }
 }

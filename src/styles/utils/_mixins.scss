@@ -1,7 +1,8 @@
+@use 'sass:map';
 @use 'variables' as *;
 
-@mixin respond($breakpoint) {
-  @media (width <= $breakpoint) {
+@mixin mq($bp) {
+  @media (width >= map.get($breakpoints, $bp)) {
     @content;
   }
 }
@@ -14,7 +15,7 @@
 
 @mixin focus-ring {
   &:focus-visible {
-    outline: 2px solid $color-accent;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 }

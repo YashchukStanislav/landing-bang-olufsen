@@ -1,34 +1,46 @@
 @use '../utils' as *;
 
 .hero {
-  padding-block: 76px;
-  background-color: $color-bg-light;
+  padding-block: rem(64);
+  background-color: var(--color-bg-light);
+  border-bottom: 1px solid var(--color-border);
 
-  @include respond($bp-mobile) {
-    padding-block: 52px;
+  @include mq(md) {
+    padding-block: rem(88);
   }
 
   &__title {
-    max-width: 720px;
-    margin-bottom: 16px;
-    font-size: 32px;
+    max-width: rem(780);
+    margin-bottom: rem(18);
+    font-size: rem(30);
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
 
-    @include respond($bp-mobile) {
-      font-size: 24px;
+    @include mq(md) {
+      font-size: rem(40);
+    }
+
+    @include mq(xl) {
+      font-size: rem(46);
     }
   }
 
   &__subtitle {
-    max-width: 760px;
-    font-size: 20px;
+    max-width: rem(700);
+    margin-bottom: rem(28);
+    font-size: rem(17);
     font-weight: 300;
-    line-height: 1.5;
-    color: $color-text;
+    line-height: 1.6;
+    color: var(--color-text);
 
-    @include respond($bp-mobile) {
-      font-size: 16px;
+    @include mq(md) {
+      font-size: rem(20);
     }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(12);
   }
 }

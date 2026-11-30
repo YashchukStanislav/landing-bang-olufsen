@@ -1,33 +1,73 @@
 @use '../utils' as *;
 
-.button {
+.btn {
   @include focus-ring;
 
   display: inline-flex;
-  gap: 8px;
+  gap: rem(8);
   align-items: center;
   justify-content: center;
-  padding: 12px 22px;
+  min-height: rem(44);
+  padding: rem(12) rem(24);
   font-family: $font-heading;
-  font-size: 12px;
+  font-size: rem(13);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  border-radius: 3px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 0;
+  transition:
+    color $transition-base,
+    background-color $transition-base,
+    border-color $transition-base;
+
+  &--primary {
+    color: var(--color-white);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+
+    &:hover {
+      background-color: var(--color-accent-dark);
+      border-color: var(--color-accent-dark);
+    }
+  }
+
+  &--secondary {
+    color: var(--color-text-dark);
+    background-color: transparent;
+    border-color: var(--color-text-dark);
+
+    &:hover {
+      color: var(--color-white);
+      background-color: var(--color-text-dark);
+    }
+  }
+
+  &--full {
+    width: 100%;
+  }
+}
+
+.back-to-top {
+  @include flex-center;
+  @include focus-ring;
+
+  position: fixed;
+  right: rem(20);
+  bottom: rem(20);
+  z-index: 90;
+  width: rem(44);
+  height: rem(44);
+  color: var(--color-white);
+  background-color: var(--color-accent);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
   transition:
     background-color $transition-base,
     transform $transition-base;
 
-  &--primary {
-    color: $color-white;
-    background-color: $color-accent;
-
-    &:hover {
-      background-color: $color-accent-dark;
-    }
-  }
-
-  &__icon {
-    flex-shrink: 0;
+  &:hover {
+    background-color: var(--color-accent-dark);
+    transform: translateY(-2px);
   }
 }
