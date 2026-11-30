@@ -1,4 +1,20 @@
 header.header
-    .header-inner
-        include logo
-        include navigation
+  .container.header__inner
+    a.header__logo(href='#top', aria-label='Keepsake home')
+      span.header__logo-mark K
+      span.header__logo-text keepsake
+    input#nav-toggle.header__toggle(type='checkbox', aria-label='Toggle navigation')
+    label.header__burger(for='nav-toggle', aria-label='Open menu')
+      span.header__burger-line
+      span.header__burger-line
+      span.header__burger-line
+    nav.header__nav(aria-label='Primary navigation')
+      ul.header__nav-list
+        each link in navLinks
+          li.header__nav-item
+            a(
+              class=link.active ? 'header__nav-link header__nav-link--active' : 'header__nav-link',
+              href=link.href
+            )= link.label
+      a.header__favorite(href='#contact', aria-label='Get in touch')
+        +icon('heart', 'header__favorite-icon')

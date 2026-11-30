@@ -1,0 +1,8 @@
+section#works.works
+  .container
+    .works__header
+      +section-heading('Our Awesome Works')
+      +button({ text: 'Filter Portfolio', href: '#works', modifier: 'primary' })
+    .works__grid
+      each item, index in works
+        +work-card(item, index)

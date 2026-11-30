@@ -1,0 +1,26 @@
+mixin picture({ name, alt, widths = [400, 800], sizes = '100vw', className = '', width = 400, height = 300, eager = false })
+  - const [wSmall, wLarge] = widths;
+  - const base = `/src/assets/images/${name}`;
+  picture
+    source(
+      type='image/avif',
+      srcset=`${base}-${wSmall}.avif ${wSmall}w, ${base}-${wLarge}.avif ${wLarge}w`,
+      sizes=sizes
+    )
+    source(
+      type='image/webp',
+      srcset=`${base}-${wSmall}.webp ${wSmall}w, ${base}-${wLarge}.webp ${wLarge}w`,
+      sizes=sizes
+    )
+    img(
+      class=className,
+      src=`${base}-${wLarge}.jpg`,
+      srcset=`${base}-${wSmall}.jpg ${wSmall}w, ${base}-${wLarge}.jpg ${wLarge}w`,
+      sizes=sizes,
+      alt=alt,
+      width=width,
+      height=height,
+      loading=eager ? 'eager' : 'lazy',
+      decoding='async',
+      fetchpriority=eager ? 'high' : undefined
+    )

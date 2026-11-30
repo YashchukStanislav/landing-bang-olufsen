@@ -1,5 +1,12 @@
 footer.footer
-    .footer-outer
-        .footer-inner
-            include logo
-            h4 Приєднуйся і живи зі мною у світі солодощів!
+  .container.footer__inner
+    p.footer__copyright &copy; 2014 Keepsake. All rights reserved. Theme by elemis.
+    ul.footer__socials(aria-label='Social links')
+      each social in socialLinks
+        li.footer__social-item
+          a(
+            class=`footer__social-link footer__social-link--${social.name}`,
+            href=social.href,
+            aria-label=social.label
+          )
+            +icon(social.name, 'footer__social-icon')

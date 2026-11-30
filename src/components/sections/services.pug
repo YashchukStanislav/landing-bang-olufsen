@@ -1,0 +1,10 @@
+section#services.services
+  .container
+    .services__header
+      +section-heading('What Do We Do')
+      p.services__intro
+        | Maecenas sed diam eget risus varius blandit sit amet non magna. Morbi leo risus, porta ac
+        | consectetur ac, vestibulum at eros.
+    .services__grid
+      each service in services
+        +service-card(service)
