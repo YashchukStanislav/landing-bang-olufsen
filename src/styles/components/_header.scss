@@ -1,15 +1,146 @@
-@use '../utils/mixins' as *;
+@use '../utils' as *;
 
 .header {
-  // declare mixins before styles
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: $color-bg;
+  border-bottom: 1px solid $color-border;
 
-  @include flex-center;
-  background: var(--color-primary);
-  color: white;
-  padding: 1rem;
-  text-align: center;
+  &__inner {
+    position: relative;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 82px;
+  }
 
-  h1 {
-    font-size: 2rem;
+  &__logo {
+    @include focus-ring;
+
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  &__logo-mark {
+    @include flex-center;
+
+    width: 34px;
+    height: 34px;
+    font-family: $font-display;
+    font-size: 24px;
+    line-height: 1;
+    color: $color-text-dark;
+    border: 2px solid $color-text-dark;
+  }
+
+  &__logo-text {
+    font-family: $font-heading;
+    font-size: 20px;
+    font-weight: 700;
+    color: $color-text-dark;
+    letter-spacing: 0.04em;
+  }
+
+  &__toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    cursor: pointer;
+
+    @include respond($bp-tablet) {
+      display: flex;
+    }
+  }
+
+  &__burger-line {
+    width: 24px;
+    height: 2px;
+    background-color: $color-text-dark;
+    transition:
+      transform $transition-base,
+      opacity $transition-base;
+  }
+
+  &__nav {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+
+    @include respond($bp-tablet) {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px;
+      background-color: $color-bg;
+      border-bottom: 1px solid $color-border;
+      box-shadow: 0 10px 24px rgb(0 0 0 / 8%);
+    }
+  }
+
+  &__nav-list {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+
+    @include respond($bp-tablet) {
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+  }
+
+  &__nav-link {
+    @include focus-ring;
+
+    font-family: $font-heading;
+    font-size: 12px;
+    font-weight: 700;
+    color: $color-text-dark;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: color $transition-base;
+
+    &:hover,
+    &--active {
+      color: $color-accent;
+    }
+  }
+
+  &__favorite {
+    @include flex-center;
+    @include focus-ring;
+
+    width: 34px;
+    height: 34px;
+    color: $color-white;
+    background-color: $color-accent;
+    border-radius: 3px;
+    transition: background-color $transition-base;
+
+    &:hover {
+      background-color: $color-accent-dark;
+    }
+  }
+
+  &__toggle:checked ~ &__nav {
+    @include respond($bp-tablet) {
+      display: flex;
+    }
   }
 }

@@ -1,13 +1,33 @@
+@use '../utils' as *;
+
 .button {
-  background: var(--color-primary);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 0.75rem 1.5rem;
-  cursor: pointer;
-  transition: background 0.2s;
+  @include focus-ring;
 
-  &:hover {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  font-family: $font-heading;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 3px;
+  transition:
+    background-color $transition-base,
+    transform $transition-base;
 
+  &--primary {
+    color: $color-white;
+    background-color: $color-accent;
+
+    &:hover {
+      background-color: $color-accent-dark;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
   }
 }

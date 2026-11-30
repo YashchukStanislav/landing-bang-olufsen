@@ -1,0 +1,91 @@
+@use '../utils' as *;
+
+.journal {
+  padding-block: 70px;
+
+  @include respond($bp-mobile) {
+    padding-block: 50px;
+  }
+
+  &__header {
+    margin-bottom: 40px;
+  }
+
+  &__intro {
+    max-width: 720px;
+    margin-top: 14px;
+    color: $color-text;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 40px;
+
+    @include respond($bp-tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+
+    @include respond($bp-mobile) {
+      flex-direction: column;
+    }
+  }
+
+  &__media {
+    flex-shrink: 0;
+    width: 150px;
+    overflow: hidden;
+    background-color: $color-bg-light;
+
+    @include respond($bp-mobile) {
+      width: 100%;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform $transition-base;
+  }
+
+  &__card:hover &__image {
+    transform: scale(1.05);
+  }
+
+  &__meta {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__card-title {
+    margin-bottom: 10px;
+    font-size: 17px;
+  }
+
+  &__link {
+    @include focus-ring;
+
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-accent;
+    }
+  }
+
+  &__excerpt {
+    font-size: 14px;
+    color: $color-text;
+  }
+}

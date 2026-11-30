@@ -1,0 +1,25 @@
+@use '../utils' as *;
+
+.cta {
+  padding-block: 56px;
+  background-color: $color-bg-light;
+  border-block: 1px solid $color-border;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: 22px;
+    font-weight: 400;
+    color: $color-text-dark;
+
+    @include respond($bp-mobile) {
+      font-size: 18px;
+    }
+  }
+}

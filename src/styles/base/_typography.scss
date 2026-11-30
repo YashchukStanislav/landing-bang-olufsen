@@ -1,16 +1,18 @@
-*, html, body {
-  font-family: "Montserrat", sans-serif;
+@use '../utils' as *;
+
+body {
+  font-family: $font-body;
+  font-size: 15px;
+  line-height: 1.65;
+  color: $color-text;
+  background-color: $color-bg;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-a {
-  cursor: pointer;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
+h1,
+h2,
+h3 {
+  font-family: $font-heading;
+  font-weight: 700;
+  line-height: 1.3;
+  color: $color-text-dark;
 }
