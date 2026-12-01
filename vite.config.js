@@ -11,10 +11,12 @@ const renamePugHtml = () => ({
 
     for (const file of fs.readdirSync(distDir)) {
       if (file.endsWith('.pug.html')) {
-        fs.renameSync(
-          path.join(distDir, file),
-          path.join(distDir, file.replace(/\.pug\.html$/, '.html')),
-        );
+        const oldPath = path.join(distDir, file);
+        const newPath = path.join(distDir, file.replace(/\.pug\.html$/, '.html'));
+        const html = fs.readFileSync(oldPath, 'utf8').replace(/(?:\.\.\/)+assets\//g, './assets/');
+
+        fs.writeFileSync(newPath, html, 'utf8');
+        fs.unlinkSync(oldPath);
       }
     }
   },
