@@ -21,16 +21,16 @@ for (const file of files) {
 
     await pipeline
       .clone()
-      .avif({ quality: 65 })
+      .avif({ quality: 82 })
       .toFile(path.join(OUTPUT_DIR, `${name}-${width}.avif`));
     await pipeline
       .clone()
-      .webp({ quality: 80 })
+      .webp({ quality: 90 })
       .toFile(path.join(OUTPUT_DIR, `${name}-${width}.webp`));
     await pipeline
       .clone()
-      .flatten({ background: '#ffffff' })
-      .jpeg({ quality: 82 })
+      .flatten({ background: '#f8f8fa' })
+      .jpeg({ quality: 90 })
       .toFile(path.join(OUTPUT_DIR, `${name}-${width}.jpg`));
   }
 }
