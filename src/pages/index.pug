@@ -127,8 +127,6 @@ html#top(lang='en')
     )
     link(rel='stylesheet', href='/src/styles/main.scss')
   body
-    input#menu-toggle.menu-toggle.is-hidden(type='checkbox')
-
     header.l-header
       .l-container.l-header__inner
         a.logo(href='#top', aria-label='Bang & Olufsen home')
@@ -139,16 +137,16 @@ html#top(lang='en')
             span.phone-link__text +1 234 5555-55-55
             +icon-phone
 
-          label.burger-btn(for='menu-toggle', aria-label='Open menu')
+          a.burger-btn(href='#menu', aria-label='Open menu')
             +icon-burger
 
-    aside.menu(aria-label='Site navigation')
+    aside#menu.menu(aria-label='Site navigation')
       .l-container
         .menu__top
           a.logo(href='#top', aria-label='Bang & Olufsen home')
             +logo
 
-          label.menu__close(for='menu-toggle', aria-label='Close menu')
+          a.menu__close(href='#_', aria-label='Close menu')
             +icon-close
 
         nav.nav.menu__nav
@@ -288,3 +286,101 @@ html#top(lang='en')
 
           .l-grid.categories__actions
             a.button.categories__button(href='#contact-us') View all
+
+      section#about-us.about
+        picture.about__banner
+          source(
+            media='(min-width: 744px)',
+            srcset='/src/assets/images/about-desktop-744.avif 744w, /src/assets/images/about-desktop-1260.avif 1260w',
+            sizes='100vw',
+            type='image/avif'
+          )
+          source(
+            media='(min-width: 744px)',
+            srcset='/src/assets/images/about-desktop-744.webp 744w, /src/assets/images/about-desktop-1260.webp 1260w',
+            sizes='100vw',
+            type='image/webp'
+          )
+          source(
+            media='(min-width: 744px)',
+            srcset='/src/assets/images/about-desktop-744.jpg 744w, /src/assets/images/about-desktop-1260.jpg 1260w',
+            sizes='100vw',
+            type='image/jpeg'
+          )
+          source(
+            srcset='/src/assets/images/about-mobile-400.avif 400w, /src/assets/images/about-mobile-800.avif 800w',
+            sizes='100vw',
+            type='image/avif'
+          )
+          source(
+            srcset='/src/assets/images/about-mobile-400.webp 400w, /src/assets/images/about-mobile-800.webp 800w',
+            sizes='100vw',
+            type='image/webp'
+          )
+          img.about__img(
+            src='/src/assets/images/about-mobile-800.jpg',
+            srcset='/src/assets/images/about-mobile-400.jpg 400w, /src/assets/images/about-mobile-800.jpg 800w',
+            sizes='100vw',
+            alt='Bang & Olufsen Beosound 9000c turntable system',
+            loading='lazy'
+          )
+
+        .about__body
+          .l-container
+            .l-grid
+              h2.section__title.about__title Timeless, for 50 years and counting
+              p.about__text
+                | Bang &amp; Olufsen is expanding its Recreated Classics Program with the launch of Beosound 9000c, a limited edition reimagined version of the iconic 1996 CD changer. Originally created by industrial designer David Lewis, the original Beosound 9000 became an icon of modern design and engineering.
+
+    footer#contact-us.section.contact
+      .l-container
+        h2.section__title Contact us
+
+        .l-grid
+          form.contact-form.contact__form(action='#contact-us', method='get')
+            label.is-hidden(for='contact-name') Name
+            input#contact-name.contact-form__input(
+              type='text',
+              name='name',
+              placeholder='Name',
+              required
+            )
+
+            label.is-hidden(for='contact-email') Email
+            input#contact-email.contact-form__input(
+              type='email',
+              name='email',
+              placeholder='Email',
+              required
+            )
+
+            label.is-hidden(for='contact-message') Message
+            textarea#contact-message.contact-form__textarea(
+              name='message',
+              placeholder='Message',
+              required
+            )
+
+            button.button.contact-form__submit(type='submit') Send
+
+          address.contact-info.contact__info
+            .contact-info__item
+              p.contact-info__label Phone
+              a.contact-info__link(href='tel:+123455555555') +1 234 5555-55-55
+
+            .contact-info__item
+              p.contact-info__label Email
+              a.contact-info__link(href='mailto:hello@bang-olufsen.com') hello@bang-olufsen.com
+
+            .contact-info__item
+              p.contact-info__label Address
+              a.contact-info__link(
+                href='https://maps.google.com/?q=400+first+ave.+suite+700+Minneapolis,+MN+55401',
+                target='_blank',
+                rel='noopener noreferrer'
+              )
+                | 400 first ave.
+                br
+                | suite 700
+                br
+                | Minneapolis, MN 55401

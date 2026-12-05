@@ -1,0 +1,52 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: $radius-sm;
+    font-family: inherit;
+    font-size: rem(14);
+    font-weight: $font-weight-regular;
+    line-height: 1.4;
+    color: $color-text-primary;
+    background-color: $color-bg-secondary;
+    transition: border-color $transition-base;
+
+    &::placeholder {
+      color: #7e7e83;
+    }
+
+    &:hover {
+      border-color: #d5d7de;
+    }
+
+    &:focus {
+      border-color: $color-text-primary;
+      outline: none;
+    }
+  }
+
+  &__input {
+    height: 48px;
+  }
+
+  &__textarea {
+    height: 148px;
+    resize: none;
+  }
+
+  &__submit {
+    margin-top: 16px;
+    border: 0;
+    cursor: pointer;
+  }
+}

@@ -16,6 +16,12 @@
     transform $transition-base,
     visibility $transition-base;
 
+  &:target {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+
   &__top {
     display: flex;
     align-items: center;
@@ -96,10 +102,4 @@
       opacity: 0.7;
     }
   }
-}
-
-.menu-toggle:checked ~ .menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(0);
 }

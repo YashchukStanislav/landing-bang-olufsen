@@ -1,0 +1,31 @@
+@use '../abstracts/mixins' as *;
+
+.contact {
+  padding-bottom: 64px;
+
+  @include tablet {
+    padding-bottom: 120px;
+  }
+
+  &__form {
+    grid-column: 1 / -1;
+    margin-bottom: 48px;
+
+    @include tablet {
+      margin-bottom: 80px;
+    }
+
+    @include desktop {
+      grid-column: 1 / 7;
+      margin-bottom: 0;
+    }
+  }
+
+  &__info {
+    grid-column: 1 / -1;
+
+    @include desktop {
+      grid-column: 8 / 13;
+    }
+  }
+}
