@@ -83,6 +83,32 @@ mixin product-card(item)
       p.product-card__description= item.description
       p.product-card__price= item.price
 
+mixin category-card(category)
+  article.category-card
+    a.category-card__link(href='#contact-us')
+      .l-grid.category-card__images
+        each photo in category.photos
+          .category-card__media(class=`category-card__media--${photo.size}`)
+            picture
+              source(
+                srcset=`/src/assets/images/${photo.name}-400.avif 400w, /src/assets/images/${photo.name}-800.avif 800w`,
+                sizes=photo.size === 'wide' ? '(min-width: 1260px) 672px, (min-width: 744px) 392px, 130px' : '(min-width: 1260px) 324px, (min-width: 744px) 184px, 130px',
+                type='image/avif'
+              )
+              source(
+                srcset=`/src/assets/images/${photo.name}-400.webp 400w, /src/assets/images/${photo.name}-800.webp 800w`,
+                sizes=photo.size === 'wide' ? '(min-width: 1260px) 672px, (min-width: 744px) 392px, 130px' : '(min-width: 1260px) 324px, (min-width: 744px) 184px, 130px',
+                type='image/webp'
+              )
+              img.category-card__img(
+                src=`/src/assets/images/${photo.name}-800.jpg`,
+                srcset=`/src/assets/images/${photo.name}-400.jpg 400w, /src/assets/images/${photo.name}-800.jpg 800w`,
+                sizes=photo.size === 'wide' ? '(min-width: 1260px) 672px, (min-width: 744px) 392px, 130px' : '(min-width: 1260px) 324px, (min-width: 744px) 184px, 130px',
+                alt=photo.alt,
+                loading='lazy'
+              )
+      h3.category-card__title= category.title
+
 doctype html
 html#top(lang='en')
   head
@@ -206,8 +232,65 @@ html#top(lang='en')
             })
             +product-card({
               image: 'product-beosound-theatre',
-              title: 'Beosound Theatre',
+              title: 'Beoplay Theatre',
               description:
                 'Four patent-pending acoustic innovations in one sleek soundbar envelop you in sound from every angle. Made to fit any TV.',
               price: '$ 3199.00',
             })
+
+      section#categories.section.categories
+        .l-container
+          h2.section__title
+            | Sound. Vision.
+            br
+            | It’s your feeling.
+
+          .categories__list
+            +category-card({
+              title: 'Headphones & earphones',
+              photos: [
+                {
+                  name: 'category-earphones-1',
+                  size: 'wide',
+                  alt: 'Bang & Olufsen Beoplay EX wireless earphones',
+                },
+                {
+                  name: 'category-earphones-2',
+                  size: 'narrow',
+                  alt: 'Bang & Olufsen Beoplay EQ earphones with charging case',
+                },
+              ],
+            })
+            +category-card({
+              title: 'Speakers',
+              photos: [
+                {
+                  name: 'category-speakers-1',
+                  size: 'narrow',
+                  alt: 'Bang & Olufsen Beosound A1 portable speaker',
+                },
+                {
+                  name: 'category-speakers-2',
+                  size: 'wide',
+                  alt: 'Bang & Olufsen Beosound Explore outdoor speaker',
+                },
+              ],
+            })
+            +category-card({
+              title: 'Smart home',
+              photos: [
+                {
+                  name: 'category-smarthome-1',
+                  size: 'wide',
+                  alt: 'Bang & Olufsen Beoremote Halo smart controller',
+                },
+                {
+                  name: 'category-smarthome-2',
+                  size: 'narrow',
+                  alt: 'Bang & Olufsen Beoconnect Core audio hub',
+                },
+              ],
+            })
+
+          .l-grid.categories__actions
+            a.button.categories__button(href='#contact-us') View all
