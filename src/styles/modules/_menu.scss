@@ -1,0 +1,105 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  background-color: $color-bg-menu;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(100%);
+  transition:
+    opacity $transition-base,
+    transform $transition-base,
+    visibility $transition-base;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 24px;
+
+    @include tablet {
+      padding-block: 32px;
+    }
+
+    @include desktop {
+      padding-block: 36px;
+    }
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: $color-text-primary;
+    cursor: pointer;
+    transition: opacity $transition-base;
+
+    @include focus-ring;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  &__nav {
+    margin-top: 32px;
+
+    @include tablet {
+      margin-top: 56px;
+    }
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 48px;
+    padding-bottom: 40px;
+  }
+
+  &__phone {
+    font-size: rem(16);
+    font-weight: $font-weight-bold;
+    line-height: 1.4;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: opacity $transition-base;
+
+    @include focus-ring;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  &__cta {
+    padding-bottom: 8px;
+    border-bottom: 1px solid $color-text-primary;
+    font-size: rem(12);
+    font-weight: $font-weight-bold;
+    line-height: 1.33;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: opacity $transition-base;
+
+    @include focus-ring;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.menu-toggle:checked ~ .menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}

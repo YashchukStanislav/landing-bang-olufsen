@@ -1,0 +1,83 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  @include tablet {
+    gap: 32px;
+  }
+}
+
+.phone-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: $color-text-primary;
+
+  @include focus-ring;
+
+  &__text {
+    display: none;
+
+    @include desktop {
+      position: absolute;
+      right: 100%;
+      display: block;
+      padding-right: 12px;
+      font-size: rem(12);
+      font-weight: $font-weight-bold;
+      line-height: 1.33;
+      letter-spacing: 2px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(8px);
+      transition:
+        opacity $transition-base,
+        transform $transition-base;
+    }
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  &:hover &__text,
+  &:focus-visible &__text {
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.burger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: $color-text-primary;
+  cursor: pointer;
+
+  @include focus-ring;
+
+  &__line {
+    transform-origin: left center;
+    transition: transform $transition-base;
+  }
+
+  &:hover &__line--top,
+  &:focus-visible &__line--top {
+    transform: scaleX(0.722);
+  }
+
+  &:hover &__line--bottom,
+  &:focus-visible &__line--bottom {
+    transform: scaleX(0.5);
+  }
+}

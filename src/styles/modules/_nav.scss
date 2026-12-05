@@ -1,0 +1,42 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+
+.nav {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  &__link {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 4px;
+    font-size: rem(22);
+    font-weight: $font-weight-bold;
+    line-height: 1;
+    letter-spacing: 2px;
+    color: $color-text-primary;
+
+    @include focus-ring;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 1px;
+      background-color: $color-text-primary;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform $transition-base;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      transform: scaleX(1);
+    }
+  }
+}
