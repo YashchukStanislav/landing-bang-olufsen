@@ -1,0 +1,20 @@
+@use 'variables' as *;
+
+@mixin tablet {
+  @media (width >= #{$bp-tablet}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (width >= #{$bp-desktop}) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 3px;
+  }
+}

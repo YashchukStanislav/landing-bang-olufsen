@@ -1,0 +1,13 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+
+body {
+  font-family: $font-family-base;
+  font-size: rem(16);
+  font-weight: $font-weight-regular;
+  line-height: 1.4;
+  letter-spacing: 0.15px;
+  color: $color-text-primary;
+  background-color: $color-bg-primary;
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,18 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.l-grid {
+  display: grid;
+  grid-template-columns: repeat($grid-cols-mobile, 1fr);
+  column-gap: $grid-gap-mobile;
+
+  @include tablet {
+    grid-template-columns: repeat($grid-cols-tablet, 1fr);
+    column-gap: $grid-gap-tablet;
+  }
+
+  @include desktop {
+    grid-template-columns: repeat($grid-cols-desktop, 1fr);
+    column-gap: $grid-gap-desktop;
+  }
+}
