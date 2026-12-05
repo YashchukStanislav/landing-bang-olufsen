@@ -23,7 +23,7 @@ const renamePugHtml = () => ({
 });
 
 export default {
-  base: './',
+  base: '/landing-bang-olufsen/',
   plugins: [
     vituum({
       imports: {
