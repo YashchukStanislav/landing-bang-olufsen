@@ -1,0 +1,28 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+
+.section {
+  padding-top: 64px;
+
+  @include tablet {
+    padding-top: 120px;
+  }
+
+  &__title {
+    margin-bottom: 48px;
+    font-size: rem(32);
+    font-weight: $font-weight-bold;
+    line-height: 1;
+    color: $color-text-primary;
+
+    @include tablet {
+      font-size: rem(40);
+    }
+
+    @include desktop {
+      margin-bottom: 56px;
+      font-size: rem(48);
+    }
+  }
+}

@@ -57,6 +57,32 @@ mixin icon-close
       fill='currentColor'
     )
 
+mixin product-card(item)
+  article.product-card.recommended__item
+    a.product-card__link(href='#contact-us')
+      .product-card__media
+        picture
+          source(
+            srcset=`/src/assets/images/${item.image}-400.avif 400w, /src/assets/images/${item.image}-800.avif 800w`,
+            sizes='(min-width: 1260px) 324px, (min-width: 744px) 600px, 280px',
+            type='image/avif'
+          )
+          source(
+            srcset=`/src/assets/images/${item.image}-400.webp 400w, /src/assets/images/${item.image}-800.webp 800w`,
+            sizes='(min-width: 1260px) 324px, (min-width: 744px) 600px, 280px',
+            type='image/webp'
+          )
+          img.product-card__img(
+            src=`/src/assets/images/${item.image}-800.jpg`,
+            srcset=`/src/assets/images/${item.image}-400.jpg 400w, /src/assets/images/${item.image}-800.jpg 800w`,
+            sizes='(min-width: 1260px) 324px, (min-width: 744px) 600px, 280px',
+            alt=item.title,
+            loading='lazy'
+          )
+      h3.product-card__title= item.title
+      p.product-card__description= item.description
+      p.product-card__price= item.price
+
 doctype html
 html#top(lang='en')
   head
@@ -158,3 +184,30 @@ html#top(lang='en')
             | Your senses.
             br
             | Set free.
+
+      section#recommended.section.recommended
+        .l-container
+          h2.section__title Recommended
+
+          .l-grid.recommended__grid
+            +product-card({
+              image: 'product-beosound-a5',
+              title: 'Beosound A5',
+              description:
+                'Huge sound anywhere – in the home or outdoors. Beosound A5 is a Wi-Fi and Bluetooth speaker with long-lasting battery and wireless charging built in.',
+              price: '$ 1299.00',
+            })
+            +product-card({
+              image: 'product-beoplay-hx',
+              title: 'Beoplay HX',
+              description:
+                "Wireless noise-cancelling headphones. Listen in comfort whether you're on a call, working from home or taking a moment for yourself.",
+              price: '$ 499.00',
+            })
+            +product-card({
+              image: 'product-beosound-theatre',
+              title: 'Beosound Theatre',
+              description:
+                'Four patent-pending acoustic innovations in one sleek soundbar envelop you in sound from every angle. Made to fit any TV.',
+              price: '$ 3199.00',
+            })

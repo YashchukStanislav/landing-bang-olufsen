@@ -1,0 +1,19 @@
+@use '../abstracts/mixins' as *;
+
+.recommended {
+  &__grid {
+    row-gap: 40px;
+
+    @include tablet {
+      row-gap: 56px;
+    }
+  }
+
+  &__item {
+    grid-column: 1 / -1;
+
+    @include desktop {
+      grid-column: span 4;
+    }
+  }
+}
